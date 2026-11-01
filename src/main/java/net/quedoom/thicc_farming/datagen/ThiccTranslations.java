@@ -5,8 +5,10 @@ import net.minecraft.core.HolderLookup;
 import net.quedoom.quet.datagen.lang.QTTranslationBuilder;
 import net.quedoom.quet.datagen.lang.QueTLanguageProvider;
 import net.quedoom.thicc_farming.ThiccFarming;
+import net.quedoom.thicc_farming.api.config.ThiccConfig;
 import net.quedoom.thicc_farming.init.ModBlocks;
 import net.quedoom.thicc_farming.init.ModItems;
+import net.quedoom.thicc_farming.init.ModTags;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -42,5 +44,16 @@ public class ThiccTranslations extends QueTLanguageProvider {
         translationBuilder.add(ThiccFarming.translationString("advancementDescription", "get_cleaver"), "Get a cleaver and start collecting crops!");
         translationBuilder.add(ThiccFarming.translationString("advancementTitle", "get_netherite_cleaver"), "Even More Serious");
         translationBuilder.add(ThiccFarming.translationString("advancementDescription", "get_netherite_cleaver"), "A Netherite Cleaver might find itself pretty useful actually.");
+
+        qtTranslationBuilder.autoTranslatePrickleConfigs(ThiccConfig.class);
+
+        translationBuilder.add(ThiccFarming.translationString("creativeModeTab", "thicc_crops"), "Thicc Crops");
+
+        qtTranslationBuilder.auto(ModTags.Blocks.THICK_CROP_FOLIAGE);
+        qtTranslationBuilder.auto(ModTags.Blocks.THICK_CROPS);
+        qtTranslationBuilder.auto(ModTags.Blocks.THICKABLE_CROPS);
+
+        qtTranslationBuilder.auto(ModTags.Items.CLEAVERS);
+        qtTranslationBuilder.auto(ModTags.Items.ITEMS_TO_THICKABLE_CROPS);
     }
 }

@@ -6,6 +6,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
 import net.quedoom.quet.api.LoadedMods;
+import net.quedoom.thicc_farming.api.config.ThiccConfig;
+import net.quedoom.thicc_farming.api.config.ThiccConfigManager;
 import net.quedoom.thicc_farming.init.ModBlocks;
 import net.quedoom.thicc_farming.init.ModCreativeModeTabs;
 import net.quedoom.thicc_farming.init.ModItems;
@@ -32,6 +34,7 @@ public class ThiccFarming implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		LoadedMods.set();
+		ThiccConfigManager.init();
 
 		ModBlocks.register();
 		ModStats.registerStats();
