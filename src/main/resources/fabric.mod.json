@@ -40,6 +40,9 @@
 		],
 		"client": [
 			"net.quedoom.thicc_farming.ThiccFarmingClient"
+		],
+		"modmenu": [
+			"net.quedoom.thicc_farming.api.modmenu.ThiccModMenuApi"
 		]
 	},
 	"mixins": [
