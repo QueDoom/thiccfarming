@@ -22,14 +22,14 @@ public class ModModels {
     public static final ModelTemplate THICK_CROP_SWU = block("thick_crop/swu", "_swu", TextureSlots.INNER, TextureSlots.SIDE, TextureSlots.TOP);
     public static final ModelTemplate THICK_CROP = item("thick_crop", TextureSlot.SIDE, TextureSlot.TOP, TextureSlot.BOTTOM);
 
-    public static final ModelTemplate THICK_APPLE_NED = block("thick_apple/ned", "_ned", TextureSlots.INNER_SIDE, TextureSlots.INNER_TOP, TextureSlots.SIDE, TextureSlots.TOP);
-    public static final ModelTemplate THICK_APPLE_NEU = block("thick_apple/neu", "_neu", TextureSlots.INNER_SIDE, TextureSlots.INNER_TOP, TextureSlots.SIDE, TextureSlots.TOP);
-    public static final ModelTemplate THICK_APPLE_NWD = block("thick_apple/nwd", "_nwd", TextureSlots.INNER_SIDE, TextureSlots.INNER_TOP, TextureSlots.SIDE, TextureSlots.TOP);
-    public static final ModelTemplate THICK_APPLE_NWU = block("thick_apple/nwu", "_nwu", TextureSlots.INNER_SIDE, TextureSlots.INNER_TOP, TextureSlots.SIDE, TextureSlots.TOP);
-    public static final ModelTemplate THICK_APPLE_SED = block("thick_apple/sed", "_sed", TextureSlots.INNER_SIDE, TextureSlots.INNER_TOP, TextureSlots.SIDE, TextureSlots.TOP);
-    public static final ModelTemplate THICK_APPLE_SEU = block("thick_apple/seu", "_seu", TextureSlots.INNER_SIDE, TextureSlots.INNER_TOP, TextureSlots.SIDE, TextureSlots.TOP);
-    public static final ModelTemplate THICK_APPLE_SWD = block("thick_apple/swd", "_swd", TextureSlots.INNER_SIDE, TextureSlots.INNER_TOP, TextureSlots.SIDE, TextureSlots.TOP);
-    public static final ModelTemplate THICK_APPLE_SWU = block("thick_apple/swu", "_swu", TextureSlots.INNER_SIDE, TextureSlots.INNER_TOP, TextureSlots.SIDE, TextureSlots.TOP);
+    public static final ModelTemplate THICK_CROP_WITH_MULTIBLE_INNER_FACE_TEXTURES_NED = block("thick_crop_with_multible_inner_face_textures/ned", "_ned", TextureSlots.INNER_SIDE, TextureSlots.INNER_TOP, TextureSlots.SIDE, TextureSlots.TOP);
+    public static final ModelTemplate THICK_CROP_WITH_MULTIBLE_INNER_FACE_TEXTURES_NEU = block("thick_crop_with_multible_inner_face_textures/neu", "_neu", TextureSlots.INNER_SIDE, TextureSlots.INNER_TOP, TextureSlots.SIDE, TextureSlots.TOP);
+    public static final ModelTemplate THICK_CROP_WITH_MULTIBLE_INNER_FACE_TEXTURES_NWD = block("thick_crop_with_multible_inner_face_textures/nwd", "_nwd", TextureSlots.INNER_SIDE, TextureSlots.INNER_TOP, TextureSlots.SIDE, TextureSlots.TOP);
+    public static final ModelTemplate THICK_CROP_WITH_MULTIBLE_INNER_FACE_TEXTURES_NWU = block("thick_crop_with_multible_inner_face_textures/nwu", "_nwu", TextureSlots.INNER_SIDE, TextureSlots.INNER_TOP, TextureSlots.SIDE, TextureSlots.TOP);
+    public static final ModelTemplate THICK_CROP_WITH_MULTIBLE_INNER_FACE_TEXTURES_SED = block("thick_crop_with_multible_inner_face_textures/sed", "_sed", TextureSlots.INNER_SIDE, TextureSlots.INNER_TOP, TextureSlots.SIDE, TextureSlots.TOP);
+    public static final ModelTemplate THICK_CROP_WITH_MULTIBLE_INNER_FACE_TEXTURES_SEU = block("thick_crop_with_multible_inner_face_textures/seu", "_seu", TextureSlots.INNER_SIDE, TextureSlots.INNER_TOP, TextureSlots.SIDE, TextureSlots.TOP);
+    public static final ModelTemplate THICK_CROP_WITH_MULTIBLE_INNER_FACE_TEXTURES_SWD = block("thick_crop_with_multible_inner_face_textures/swd", "_swd", TextureSlots.INNER_SIDE, TextureSlots.INNER_TOP, TextureSlots.SIDE, TextureSlots.TOP);
+    public static final ModelTemplate THICK_CROP_WITH_MULTIBLE_INNER_FACE_TEXTURES_SWU = block("thick_crop_with_multible_inner_face_textures/swu", "_swu", TextureSlots.INNER_SIDE, TextureSlots.INNER_TOP, TextureSlots.SIDE, TextureSlots.TOP);
     public static final ModelTemplate THICK_APPLE = item("thick_apple_template", TextureSlot.SIDE, TextureSlot.TOP, TextureSlot.BOTTOM, TextureSlots.STEM);
 
     public static final ModelTemplate THICK_CROP_WITH_FACE_NED = block("thick_crop_with_face/ned", "_ned", TextureSlots.INNER,TextureSlots.SIDE, TextureSlots.TOP, TextureSlots.FACE);
@@ -93,7 +93,7 @@ public class ModModels {
                     .put(TextureSlots.TOP, new Material(ModelLocationUtils.getModelLocation(block, "_bottom")))
                     ;
         }
-        public static TextureMapping topAppleOctant(Block block) {
+        public static TextureMapping topAppleLikeOctant(Block block) {
             return new TextureMapping()
                     .put(TextureSlots.INNER_SIDE, new Material(ModelLocationUtils.getModelLocation(block, "_inner_side")))
                     .put(TextureSlots.INNER_TOP, new Material(ModelLocationUtils.getModelLocation(block, "_inner_top")))
@@ -101,7 +101,7 @@ public class ModModels {
                     .put(TextureSlots.TOP, new Material(ModelLocationUtils.getModelLocation(block, "_top")))
                     ;
         }
-        public static TextureMapping bottomAppleOctant(Block block) {
+        public static TextureMapping bottomAppleLikeOctant(Block block) {
             return new TextureMapping()
                     .put(TextureSlots.INNER_SIDE, new Material(ModelLocationUtils.getModelLocation(block, "_inner_side")))
                     .put(TextureSlots.INNER_TOP, new Material(ModelLocationUtils.getModelLocation(block, "_inner_top")))

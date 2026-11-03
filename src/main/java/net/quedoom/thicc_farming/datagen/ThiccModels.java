@@ -38,7 +38,7 @@ public class ThiccModels extends ThiccFarmingModelsProvider {
     protected void generateBlockStateModels(BlockModelGenerators vanilla, QTBlockModelGenerators queT, ThiccModelGenerators thiccF) {
         thiccF.thickCrop(ModBlocks.THICK_POTATO);
         thiccF.thickCropFoliage(ModBlocks.THICK_POTATO_FOLIAGE);
-        thiccF.thickCrop(ModBlocks.THICK_CARROT);
+        thiccF.thickCropWithMultibleFaceTextures(ModBlocks.THICK_CARROT);
         thiccF.thickCropFoliage(ModBlocks.THICK_CARROT_FOLIAGE);
         thiccF.thickCrop(ModBlocks.THICK_BEETROOT);
         thiccF.thickCropFoliage(ModBlocks.THICK_BEETROOT_FOLIAGE);

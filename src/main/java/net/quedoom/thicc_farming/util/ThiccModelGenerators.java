@@ -129,17 +129,17 @@ public record ThiccModelGenerators(BlockModelGenerators vanilla, QTBlockModelGen
     }
 
     public void thickApple(final Block block) {
-        TextureMapping topMapping = ModModels.TextureMappings.topAppleOctant(block);
-        TextureMapping bottomMapping = ModModels.TextureMappings.bottomAppleOctant(block);
+        TextureMapping topMapping = ModModels.TextureMappings.topAppleLikeOctant(block);
+        TextureMapping bottomMapping = ModModels.TextureMappings.bottomAppleLikeOctant(block);
         TextureMapping stemMapping = ModModels.TextureMappings.thickAppleStem(block);
-        MultiVariant neu = BlockModelGenerators.plainVariant(ModModels.THICK_APPLE_NEU.create(block, topMapping, vanilla.modelOutput));
-        MultiVariant nwu = BlockModelGenerators.plainVariant(ModModels.THICK_APPLE_NWU.create(block, topMapping, vanilla.modelOutput));
-        MultiVariant seu = BlockModelGenerators.plainVariant(ModModels.THICK_APPLE_SEU.create(block, topMapping, vanilla.modelOutput));
-        MultiVariant swu = BlockModelGenerators.plainVariant(ModModels.THICK_APPLE_SWU.create(block, topMapping, vanilla.modelOutput));
-        MultiVariant ned = BlockModelGenerators.plainVariant(ModModels.THICK_APPLE_NED.create(block, bottomMapping, vanilla.modelOutput));
-        MultiVariant nwd = BlockModelGenerators.plainVariant(ModModels.THICK_APPLE_NWD.create(block, bottomMapping, vanilla.modelOutput));
-        MultiVariant sed = BlockModelGenerators.plainVariant(ModModels.THICK_APPLE_SED.create(block, bottomMapping, vanilla.modelOutput));
-        MultiVariant swd = BlockModelGenerators.plainVariant(ModModels.THICK_APPLE_SWD.create(block, bottomMapping, vanilla.modelOutput));
+        MultiVariant neu = BlockModelGenerators.plainVariant(ModModels.THICK_CROP_WITH_MULTIBLE_INNER_FACE_TEXTURES_NEU.create(block, topMapping, vanilla.modelOutput));
+        MultiVariant nwu = BlockModelGenerators.plainVariant(ModModels.THICK_CROP_WITH_MULTIBLE_INNER_FACE_TEXTURES_NWU.create(block, topMapping, vanilla.modelOutput));
+        MultiVariant seu = BlockModelGenerators.plainVariant(ModModels.THICK_CROP_WITH_MULTIBLE_INNER_FACE_TEXTURES_SEU.create(block, topMapping, vanilla.modelOutput));
+        MultiVariant swu = BlockModelGenerators.plainVariant(ModModels.THICK_CROP_WITH_MULTIBLE_INNER_FACE_TEXTURES_SWU.create(block, topMapping, vanilla.modelOutput));
+        MultiVariant ned = BlockModelGenerators.plainVariant(ModModels.THICK_CROP_WITH_MULTIBLE_INNER_FACE_TEXTURES_NED.create(block, bottomMapping, vanilla.modelOutput));
+        MultiVariant nwd = BlockModelGenerators.plainVariant(ModModels.THICK_CROP_WITH_MULTIBLE_INNER_FACE_TEXTURES_NWD.create(block, bottomMapping, vanilla.modelOutput));
+        MultiVariant sed = BlockModelGenerators.plainVariant(ModModels.THICK_CROP_WITH_MULTIBLE_INNER_FACE_TEXTURES_SED.create(block, bottomMapping, vanilla.modelOutput));
+        MultiVariant swd = BlockModelGenerators.plainVariant(ModModels.THICK_CROP_WITH_MULTIBLE_INNER_FACE_TEXTURES_SWD.create(block, bottomMapping, vanilla.modelOutput));
         MultiVariant ne = BlockModelGenerators.plainVariant(ModModels.THICK_STEM_NE.create(block, stemMapping, vanilla.modelOutput));
         MultiVariant nw = BlockModelGenerators.plainVariant(ModModels.THICK_STEM_NW.create(block, stemMapping, vanilla.modelOutput));
         MultiVariant se = BlockModelGenerators.plainVariant(ModModels.THICK_STEM_SE.create(block, stemMapping, vanilla.modelOutput));
@@ -156,7 +156,7 @@ public record ThiccModelGenerators(BlockModelGenerators vanilla, QTBlockModelGen
             MultiVariant neu, MultiVariant nwu, MultiVariant seu, MultiVariant swu,
             MultiVariant ned, MultiVariant nwd, MultiVariant sed, MultiVariant swd,
             MultiVariant ne, MultiVariant nw, MultiVariant se, MultiVariant sw
-            ) {
+    ) {
         return MultiPartGenerator.multiPart(block)
                 .with(condition().term(ModProperties.NORTH_EAST_UP, true), neu)
                 .with(condition().term(ModProperties.NORTH_WEST_UP, true), nwu)
@@ -171,6 +171,24 @@ public record ThiccModelGenerators(BlockModelGenerators vanilla, QTBlockModelGen
                 .with(condition().term(ModProperties.SOUTH_EAST_UP, true), se)
                 .with(condition().term(ModProperties.SOUTH_WEST_UP, true), sw)
                 ;
+    }
+
+    public void thickCropWithMultibleFaceTextures(final Block block) {
+        TextureMapping topMapping = ModModels.TextureMappings.topAppleLikeOctant(block);
+        TextureMapping bottomMapping = ModModels.TextureMappings.bottomAppleLikeOctant(block);
+        MultiVariant neu = BlockModelGenerators.plainVariant(ModModels.THICK_CROP_WITH_MULTIBLE_INNER_FACE_TEXTURES_NEU.create(block, topMapping, vanilla.modelOutput));
+        MultiVariant nwu = BlockModelGenerators.plainVariant(ModModels.THICK_CROP_WITH_MULTIBLE_INNER_FACE_TEXTURES_NWU.create(block, topMapping, vanilla.modelOutput));
+        MultiVariant seu = BlockModelGenerators.plainVariant(ModModels.THICK_CROP_WITH_MULTIBLE_INNER_FACE_TEXTURES_SEU.create(block, topMapping, vanilla.modelOutput));
+        MultiVariant swu = BlockModelGenerators.plainVariant(ModModels.THICK_CROP_WITH_MULTIBLE_INNER_FACE_TEXTURES_SWU.create(block, topMapping, vanilla.modelOutput));
+        MultiVariant ned = BlockModelGenerators.plainVariant(ModModels.THICK_CROP_WITH_MULTIBLE_INNER_FACE_TEXTURES_NED.create(block, bottomMapping, vanilla.modelOutput));
+        MultiVariant nwd = BlockModelGenerators.plainVariant(ModModels.THICK_CROP_WITH_MULTIBLE_INNER_FACE_TEXTURES_NWD.create(block, bottomMapping, vanilla.modelOutput));
+        MultiVariant sed = BlockModelGenerators.plainVariant(ModModels.THICK_CROP_WITH_MULTIBLE_INNER_FACE_TEXTURES_SED.create(block, bottomMapping, vanilla.modelOutput));
+        MultiVariant swd = BlockModelGenerators.plainVariant(ModModels.THICK_CROP_WITH_MULTIBLE_INNER_FACE_TEXTURES_SWD.create(block, bottomMapping, vanilla.modelOutput));
+        Identifier inventory = ModModels.THICK_CROP.create(block.asItem(), ModModels.TextureMappings.thickApple(block), vanilla.modelOutput);
+        vanilla.blockStateOutput.accept(createThickCropBlockstate(block,
+                neu, nwu, seu, swu, ned, nwd, sed, swd
+        ));
+        vanilla.registerSimpleItemModel(block, inventory);
     }
 
     public void thickCropFoliage(final Block block) {
