@@ -49,13 +49,14 @@ public class RegisterBlockMixin {
                 } else {
                     // pumpkin
                     BlockBehaviour.Properties customProperty = properties.noOcclusion().strength(-1);
-                    Function<BlockBehaviour.Properties, Block> newFactory = p -> new ShearableEightsEatableBlock(Blocks.CARVED_PUMPKIN, p);
+                    Function<BlockBehaviour.Properties, Block> newFactory = p -> new ShearableEightsEatableBlock("minecraft:pumpkin_seeds", Blocks.CARVED_PUMPKIN, p);
                     Block block = newFactory.apply(customProperty.setId(id));
                     cir.setReturnValue(Registry.register(BuiltInRegistries.BLOCK, id, block));
                 }
             } else {
+                // melon
                 BlockBehaviour.Properties customProperty = properties.noOcclusion().strength(-1);
-                Function<BlockBehaviour.Properties, Block> newFactory = p -> new EighthsDrinkableBlock(1, 0, 3, 0.5f, p);
+                Function<BlockBehaviour.Properties, Block> newFactory = p -> new EighthsDrinkableBlock("minecraft:melon_slice",1, 0, 3, 0.5f, p);
                 Block block = newFactory.apply(customProperty.setId(id));
                 cir.setReturnValue(Registry.register(BuiltInRegistries.BLOCK, id, block));
             }
