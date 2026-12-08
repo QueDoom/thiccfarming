@@ -11,7 +11,7 @@
 		"homepage": "https://quedoom.com/",
 		"sources": "https://github.com/QueDoom/thiccfarming/"
 	},
-	"license": "CC0-1.0",
+	"license": "MIT",
 	"icon": "assets/thiccfarming/icon.png",
 	"custom": {
 		"modmenu": {
@@ -57,7 +57,7 @@
 		"prickle": "26.1.2.6"
 	},
 	"optional": {
-		"toughasnails": "21.11.0.6"
+		"toughasnails": "*"
 	},
 	"recommends": {
 		"modmenu-badges-lib": "*",
